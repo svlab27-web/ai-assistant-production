@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Производство и сбыт: вопрос своими словами, ответ из базы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg transform='rotate(-40 32 32)'%3E%3Crect x='6' y='21' width='52' height='22' rx='11' fill='%23fff'/%3E%3Cpath d='M32 21v22H17a11 11 0 0 1 0-22z' fill='%23C0392B'/%3E%3Crect x='6' y='21' width='52' height='22' rx='11' fill='none' stroke='%231F2A44' stroke-width='4'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Пример: контрактное производство БАД. Нажмите на отдел: увидите пример вопроса и ответа.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Производство и сбыт: вопрос своими словами, ответ из базы">
@@ -25,6 +26,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--navy); font-family: Onest, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 56px 40px 48px; }
 .hd .kicker { font-weight: 600; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--slate); }
+.hd h1 br.m { display: none; }
 .hd h1 { margin: 12px 0 0; font-weight: 700; font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; letter-spacing: -0.01em; max-width: 980px;  text-wrap: balance; }
 .hd .sub { margin: 16px 0 0; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.45; color: var(--ink); max-width: 860px; }
 .grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: 36px; align-items: start; margin-top: 20px; }
@@ -124,6 +126,8 @@ body { margin: 0; background: #fff; color: var(--navy); font-family: Onest, syst
 .stage.narrow .wing { display: none; }
 body.narrow .chips { display: flex; }
 @media (max-width: 640px) {
+  .hd h1 { font-size: min(30px, 7.4vw); text-wrap: wrap; }
+  .hd h1 br.m { display: inline; }
   .wrap { padding: 32px 18px 36px; }
   .card { padding: 22px 18px 18px; border-radius: 18px; }
   .card h2 { font-size: 23px; }
@@ -215,7 +219,7 @@ window.ANCHORS = {"ownerWall": {"x": 600, "y": 124.8}, "ownerFloor": {"x": 600, 
   const C = window.CONTENT, A = window.ANCHORS, S = 1200;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('kicker').textContent = C.kicker; $('title').textContent = C.title; $('sub').textContent = C.subInteractive;
+  $('kicker').textContent = C.kicker; $('title').innerHTML = esc(C.title).replace(': ', ':<br class="m"> ').replace(', ', ',<br class="m"> '); $('sub').textContent = C.subInteractive;
   $('scene').alt = C.alt;
   const POS = {
     owner: { x: A.ownerWall.x, y: A.ownerWall.y + 18, cls: 'c' },
